@@ -1,0 +1,12 @@
+# 지구를지키는시학교 웹페이지 작업실
+
+> **이 안내는 어떤 AI든 같다** (Claude Code·Codex·헤르메스 등, 2026-11-17 사람 결정). Claude는 `CLAUDE.md`가 이 파일을 불러오고, Codex는 이 파일을 바로 읽는다.
+> 시작할 때 읽기: `.shared-mind/profile.md`(사람 이해) · `.shared-mind/area.md`(이 영역 카드, 있으면) · `.shared-mind/compass.md`(나침반) · `.shared-mind/bulletin.md`(소식판 — 받는 곳이 '모두'·이 영역인 ✓ 없는 줄).
+> 공용 도구·원칙: `~/studio-setup/docs/agents/COMMON.md` — 오늘 상황·할 일·일정·소식판은 `python3 ~/studio-setup/tools/aide.py`(어느 AI든 같은 명령).
+
+## 정한 것 기록 (2026-10-16 코코딩 결정 — 모든 작업실 공통)
+- 대화 중에 정한 것(방향·기준·하지 말 것·고른 선택지)은 **그 자리에서** 이 폴더의 `정한것.md` 맨 위에 날짜와 함께 한 줄로 적는다. 사람 말은 되도록 그대로 옮긴다.
+- 새 대화를 시작하면 `정한것.md`를 먼저 본다(아래 @로 자동으로 불러온다). 예전 결정과 다르게 가야 하면 이유를 말하고 묻는다.
+- 본부 규칙과 겹치거나 다른 작업실에도 영향이 있는 결정은 본부 결재함(https://claude.ai/artifact/CJqc8LSEGfuA1z6HUjd2ky)에도 한 줄 올린다.
+
+- 시작할 때 `정한것.md` 를 읽는다.

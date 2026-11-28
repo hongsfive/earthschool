@@ -10,3 +10,6 @@
 - 본부 규칙과 겹치거나 다른 작업실에도 영향이 있는 결정은 본부 결재함(https://claude.ai/artifact/CJqc8LSEGfuA1z6HUjd2ky)에도 한 줄 올린다.
 
 - 시작할 때 `정한것.md` 를 읽는다.
+
+## 홈페이지 소개 넣기 (2026-11-28 본부)
+- 보령소리지도·찾아가는 소리탐사대·컬러링 엽서·새 노래 소개는 `docs/HOMEPAGE-UPDATE.md` 순서대로. 재료는 `docs/content-sources-2026-11.md`, 새 소식은 `~/.shared-mind/bulletin.md`의 받는 곳 '시학교' 줄(이 폴더 `.shared-mind/bulletin.md`는 옛 사본). push·배포는 사람 승인 후(공개 저장소).

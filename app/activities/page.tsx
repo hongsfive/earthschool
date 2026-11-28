@@ -2,7 +2,9 @@
 
 import { motion } from 'framer-motion';
 import Hero from '@/components/Hero';
-import { HiVolumeUp, HiColorSwatch, HiMap } from 'react-icons/hi';
+import Link from 'next/link';
+import { HiVolumeUp, HiColorSwatch, HiMap, HiPuzzle, HiMusicNote } from 'react-icons/hi';
+import { SONGS_PAGE_URL } from '@/lib/songs';
 
 export default function Activities() {
   const projects = [
@@ -21,16 +23,31 @@ export default function Activities() {
     },
     {
       icon: <HiVolumeUp className="text-6xl text-accent" />,
-      title: '보령소리탐사대',
-      subtitle: '보령의 생명 소리를 채집하다',
-      description: '보령소리탐사대는 보령의 갯벌, 숲, 마을에 숨 쉬는 소리들을 기록했습니다. 이 소리들은 \'보령소리지도\' 앱에 담겨, 언제 어디서든 보령의 생명다양성을 만나는 창구가 되었습니다.',
+      title: '보령소리지도',
+      subtitle: '보령의 소리를 지도에 남기고 함께 듣다',
+      description: '보령의 새, 동물, 곤충, 환경음을 시민과 학생이 스마트폰으로 직접 녹음하고, 녹음한 장소를 지도 위에 기록해 함께 나누는 환경교육 서비스입니다. 2025년부터 운영하고 있습니다.',
       features: [
-        '보령의 다양한 생태계 소리 채집',
-        '보령소리지도 모바일 앱 제작',
-        '생물다양성 교육 콘텐츠 개발',
-        '지역 생태계 보존 활동',
+        '위치(GPS 또는 지도에서 고른 곳)와 함께 소리·영상 올리기',
+        '올린 소리를 카드로 모아 듣는 소리창고(공개·비공개 선택)',
+        '\'보령의 소리\': 새·동물·곤충·양서류 소리 정보',
+        '웹에서 열고 홈 화면에 추가해 앱처럼 쓰기',
       ],
       bgColor: 'from-primary/5 to-accent/10',
+      link: { href: 'https://br-sound.web.app/map', label: '보령소리지도 열어보기', external: true },
+    },
+    {
+      icon: <HiPuzzle className="text-6xl text-accent" />,
+      title: '찾아가는 소리탐사대',
+      subtitle: '학교로 찾아가는 소리 방탈출',
+      description: '태블릿과 NFC 카드를 들고 봄·여름·가을·겨울 네 개의 방을 돌며, 새소리를 단서로 미션을 풀어 가는 체험 프로그램입니다. 보령소리지도에 모인 지역의 소리와 이어집니다. 지금은 첫 현장 운영을 준비하고 있으며, 도입 문의를 받고 있습니다.',
+      features: [
+        '학교 등 현장으로 찾아가는 이동형 프로그램',
+        '팀별 카드로 함께 푸는 네 개의 방',
+        '초등 4학년 이상 눈높이로 기획',
+        '시간·인원은 문의 시 현장에 맞게 안내',
+      ],
+      bgColor: 'from-accent/10 to-primary/5',
+      link: { href: '/education#contact', label: '소리탐사대 문의하기', external: false },
     },
     {
       icon: <HiColorSwatch className="text-6xl text-accent" />,
@@ -38,12 +55,37 @@ export default function Activities() {
       subtitle: '소리와 생물다양성의 만남',
       description: '소리를 통해 다양한 생명을 만나며 생물다양성을 일깨우는 교육을 실시하고 교재를 제작합니다.',
       features: [
-        '사운드워킹: 소리를 통해 자연을 만나다',
+        '사운드워킹(보령에서 사용권을 받은 프로그램): 소리를 통해 자연을 만나다',
         '컬러헌팅: 자연 속 색을 발견하고 기록하기',
         '감각 기반 생태 교육 프로그램',
         '지역별 맞춤형 자연 탐사 활동',
       ],
       bgColor: 'from-accent/10 to-primary/5',
+    },
+    {
+      icon: <HiColorSwatch className="text-6xl text-accent" />,
+      title: '컬러링 엽서',
+      subtitle: '칠하고, QR로 소리를 듣는 엽서',
+      description: '손으로 칠하는 컬러링 엽서에 QR 코드를 넣어, 스캔하면 보령소리지도에 올라온 소리와 영상이 나오도록 만들고 있습니다. 사운드워킹(보령에서 사용권을 받은 프로그램)과 함께 쓰는 엽서입니다.',
+      features: [
+        '엽서마다 전용 주소가 있는 소리 페이지',
+        '이미 인쇄한 엽서도 소리·영상은 나중에 바꿔 끼울 수 있게 설계',
+        '엽서 전용의 밝은 종이 톤 화면',
+      ],
+      bgColor: 'from-primary/5 to-accent/10',
+    },
+    {
+      icon: <HiMusicNote className="text-6xl text-accent" />,
+      title: '시학교 새 노래',
+      subtitle: '보령에서 만나는 새들의 노래',
+      description: '보령에서 만나는 새들을 소재로 만든 시학교 노래입니다. 가족이 함께 듣고 따라 부를 수 있도록 곡마다 그림책 영상과 따라 부르기 영상을 유튜브에 공개했습니다. 지금까지 12곡입니다.',
+      features: [
+        '곡마다 새 한 종을 소재로 한 그림책 영상',
+        '가락을 작게 줄여 따라 부르기 쉽게 만든 영상',
+        '보령소리지도의 노래 페이지에서 따라 부르기',
+      ],
+      bgColor: 'from-accent/10 to-primary/5',
+      link: { href: SONGS_PAGE_URL, label: '따라 부르러 가기', external: true },
     },
   ];
 
@@ -100,6 +142,28 @@ export default function Activities() {
                         </div>
                       ))}
                     </div>
+
+                    {'link' in project && project.link && (
+                      <div className="mt-6">
+                        {project.link.external ? (
+                          <a
+                            href={project.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block px-6 py-3 bg-white text-primary border-2 border-primary rounded-full font-semibold hover:bg-primary hover:text-white transition-colors duration-300"
+                          >
+                            {project.link.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={project.link.href}
+                            className="inline-block px-6 py-3 bg-white text-primary border-2 border-primary rounded-full font-semibold hover:bg-primary hover:text-white transition-colors duration-300"
+                          >
+                            {project.link.label}
+                          </Link>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -119,15 +183,15 @@ export default function Activities() {
           >
             <HiVolumeUp className="text-8xl text-accent mx-auto mb-8" />
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              보령소리지도 앱
+              보령소리지도
             </h2>
             <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto">
-              보령의 갯벌, 숲, 마을 곳곳에서 채집한 생명의 소리들을 언제 어디서든 만나보세요.
-              앱을 통해 보령의 생물다양성을 직접 체험할 수 있습니다.
+              보령 곳곳에서 시민과 학생이 녹음한 소리를 지도에서 만나 보세요.
+              내 주변의 소리를 직접 녹음해 올릴 수도 있습니다.
             </p>
             
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 md:p-12 mt-12">
-              <h3 className="text-2xl font-bold mb-6">앱 주요 기능</h3>
+              <h3 className="text-2xl font-bold mb-6">주요 기능</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
                 <div>
                   <h4 className="text-accent font-bold text-lg mb-2">소리 지도</h4>
@@ -151,7 +215,7 @@ export default function Activities() {
                 rel="noopener noreferrer"
                 className="inline-block px-8 py-4 bg-accent text-text rounded-full font-semibold hover:bg-accent/90 transition-all duration-300 text-lg"
               >
-                앱 체험하기
+                소리지도 열어보기
               </a>
             </div>
           </motion.div>

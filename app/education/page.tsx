@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import Hero from '@/components/Hero';
-import { HiVolumeUp, HiLocationMarker, HiColorSwatch } from 'react-icons/hi';
+import { HiVolumeUp, HiLocationMarker, HiColorSwatch, HiPuzzle } from 'react-icons/hi';
 
 export default function Education() {
   const [formData, setFormData] = useState({
@@ -34,7 +34,7 @@ export default function Education() {
       title: '우리 동네 사운드워킹',
       duration: '1-2시간',
       participants: '15-25명',
-      description: '무심코 지나쳤던 일상의 소리에 귀 기울이며 공간을 새롭게 인식하는 감각 훈련. 주변 환경에 대한 새로운 관점을 얻게 됩니다.',
+      description: '무심코 지나쳤던 일상의 소리에 귀 기울이며 공간을 새롭게 인식하는 감각 훈련. 주변 환경에 대한 새로운 관점을 얻게 됩니다. 사운드워킹은 보령에서 사용권을 받은 프로그램입니다.',
       curriculum: [
         '소리 듣기의 기초',
         '동네 소리 지도 만들기',
@@ -53,6 +53,19 @@ export default function Education() {
         '컬러 헌팅 실습',
         '자연물 관찰과 기록',
         '나만의 자연 팔레트 만들기',
+      ],
+    },
+    {
+      icon: <HiPuzzle className="text-5xl text-accent" />,
+      title: '찾아가는 소리탐사대',
+      duration: '약 1~1.5시간 (기획 기준)',
+      participants: '팀별로 진행',
+      description: '학교 등 현장으로 찾아가는 소리 방탈출. 태블릿과 NFC 카드를 들고 봄·여름·가을·겨울 네 개의 방을 돌며 새소리를 단서로 미션을 풀어 갑니다. 지금은 첫 현장 운영을 준비하고 있으며, 도입 문의를 받고 있습니다.',
+      curriculum: [
+        '봄·여름·가을·겨울 네 개의 방',
+        '새소리를 듣고 푸는 미션',
+        '팀별 카드로 함께 진행',
+        '초등 4학년 이상 눈높이로 기획',
       ],
     },
   ];
@@ -317,6 +330,7 @@ export default function Education() {
                   <option value="biodiversity" className="text-text">소리로 만나는 생물다양성</option>
                   <option value="soundwalking" className="text-text">우리 동네 사운드워킹</option>
                   <option value="colorhunting" className="text-text">자연의 팔레트, 컬러헌팅</option>
+                  <option value="soundexpedition" className="text-text">찾아가는 소리탐사대</option>
                   <option value="custom" className="text-text">맞춤형 프로그램 문의</option>
                 </select>
               </div>

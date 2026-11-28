@@ -3,15 +3,16 @@
 import Link from 'next/link';
 import Hero from '@/components/Hero';
 import { FadeIn, SlideIn, Stagger, StaggerItem } from '@/components/animations';
-import { HiVolumeUp, HiAcademicCap, HiBookOpen } from 'react-icons/hi';
+import { HiVolumeUp, HiAcademicCap, HiBookOpen, HiMusicNote } from 'react-icons/hi';
+import { SONGS, SONGS_PAGE_URL } from '@/lib/songs';
 
 export default function Home() {
   // 아이콘 색은 브랜드 초록(primary)으로 통일 — 주황(accent)은 1차 행동 버튼 전용
   const features = [
     {
       icon: <HiVolumeUp className="text-primary" />,
-      title: '보령소리탐사대',
-      description: '보령의 생명 소리를 채집한 특별한 이야기. 보령소리지도 앱으로 언제든 만나보세요.',
+      title: '보령소리지도',
+      description: '보령의 새·동물·곤충 소리를 시민과 학생이 직접 녹음해 지도에 남깁니다. 찾아가는 소리탐사대와 컬러링 엽서도 함께 만나 보세요.',
       link: '/activities',
     },
     {
@@ -59,7 +60,7 @@ export default function Home() {
             </div>
           </SlideIn>
 
-          {/* 비대칭 벤토: 대표 활동(소리탐사대)을 큰 셀로, 나머지 둘을 작은 셀로 */}
+          {/* 비대칭 벤토: 대표 활동(소리지도)을 큰 셀로, 나머지 둘을 작은 셀로 */}
           <Stagger staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {features.map((feature, index) => (
               <StaggerItem
@@ -91,6 +92,46 @@ export default function Home() {
               </StaggerItem>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      {/* 새 노래 띠: 가족 대상(아동용 아님) — 곡 목록은 lib/songs.ts */}
+      <section className="py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <SlideIn direction="up">
+            <HiMusicNote className="text-5xl text-primary mx-auto mb-4" />
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">
+              시학교 새 노래
+            </h2>
+            <p className="font-body text-lg text-text/80 mb-8">
+              보령에서 만나는 새들을 소재로 만든 노래입니다.<br />
+              가족이 함께 듣고 따라 불러 보세요.
+            </p>
+          </SlideIn>
+
+          <ul className="flex flex-wrap justify-center gap-3 mb-8">
+            {SONGS.map((song) => (
+              <li key={song.title}>
+                <a
+                  href={song.picturebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block px-4 py-2 rounded-full bg-secondary text-primary font-body hover:bg-primary hover:text-white transition-colors duration-300"
+                >
+                  {song.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={SONGS_PAGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-4 bg-white text-primary border-2 border-primary rounded-full font-heading font-semibold hover:bg-primary hover:text-white transition-colors duration-300"
+          >
+            따라 부르러 가기
+          </a>
         </div>
       </section>
 

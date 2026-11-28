@@ -26,12 +26,16 @@ module.exports = {
         softGray: '#E5E5E3',    // 부드러운 그레이
         charcoal: '#3A3A3A',    // 깊은 차콜
         text: '#3A3A3A',        // 텍스트 (차콜)
+        paper: '#F5F1E8',       // 종이 바탕 (홈)
+        ink: '#1E3326',         // 깊은 숲 먹색 (홈 제목·어두운 띠)
       },
       fontFamily: {
         // 제목용 폰트
         heading: ['var(--font-nanum)', 'var(--font-poppins)', 'sans-serif'],
         // 본문용 폰트
         body: ['var(--font-noto-sans)', 'var(--font-inter)', 'sans-serif'],
+        // 편집형 제목용 명조(고운바탕)
+        serif: ['var(--font-serif)', 'serif'],
         // 개별 폰트
         nanum: ['var(--font-nanum)', 'sans-serif'],
         noto: ['var(--font-noto-sans)', 'sans-serif'],

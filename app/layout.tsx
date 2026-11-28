@@ -2,7 +2,7 @@
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Noto_Sans_KR, Nanum_Gothic, Poppins, Inter } from 'next/font/google';
+import { Noto_Sans_KR, Nanum_Gothic, Poppins, Inter, Gowun_Batang } from 'next/font/google';
 
 // ?쒓? ?고듃
 const notoSansKR = Noto_Sans_KR({
@@ -24,6 +24,14 @@ const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-poppins',
+  display: 'swap',
+});
+
+// 홈 편집형 제목용 명조
+const gowunBatang = Gowun_Batang({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -56,7 +64,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body className={`${notoSansKR.variable} ${nanumGothic.variable} ${poppins.variable} ${inter.variable} antialiased`}>
+      <body className={`${notoSansKR.variable} ${nanumGothic.variable} ${poppins.variable} ${inter.variable} ${gowunBatang.variable} antialiased`}>
         <Navigation />
         <main className="min-h-screen">
           {children}

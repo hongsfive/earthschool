@@ -1,92 +1,278 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
-import Hero from '@/components/Hero';
+import Image from 'next/image';
 import { FadeIn, SlideIn, Stagger, StaggerItem } from '@/components/animations';
-import { HiVolumeUp, HiAcademicCap, HiBookOpen, HiMusicNote } from 'react-icons/hi';
 import { SONGS, SONGS_PAGE_URL } from '@/lib/songs';
 
-export default function Home() {
-  // 아이콘 색은 브랜드 초록(primary)으로 통일 — 주황(accent)은 1차 행동 버튼 전용
-  const features = [
-    {
-      icon: <HiVolumeUp className="text-primary" />,
-      title: '보령소리지도',
-      description: '보령의 새·동물·곤충 소리를 시민과 학생이 직접 녹음해 지도에 남깁니다. 찾아가는 소리탐사대와 컬러링 엽서도 함께 만나 보세요.',
-      link: '/activities',
-    },
-    {
-      icon: <HiAcademicCap className="text-primary" />,
-      title: '찾아가는 생태 교육',
-      description: '학교와 기관을 위한 맞춤형 생태 교육 프로그램을 제공합니다.',
-      link: '/education',
-    },
-    {
-      icon: <HiBookOpen className="text-primary" />,
-      title: '특별 교재',
-      description: '소리로 배우는 생물다양성. 검증된 콘텐츠로 만든 교육용 교재를 소개합니다.',
-      link: '/textbook',
-    },
-  ];
+// 시학교가 걸어온 길 — 소개 페이지 연혁에서 홈에 맞게 줄임(기관·사업 이름은 홈에 쓰지 않음)
+const JOURNEY = [
+  { year: '2021', text: '엄마, 아빠, 아이들이 함께하는 마을학교로 시작' },
+  { year: '2021–', text: '동요와 그림책으로 자연을 만나는 수업' },
+  { year: '2024', text: '학교로 찾아가는 에너지전환교육' },
+  { year: '2025', text: '소리탐사대, 소리로 만나는 생물다양성' },
+  { year: '지금', text: '보령소리지도와 새 노래, 찾아가는 교육' },
+];
+
+// 이름에 담긴 뜻 — 시학교의 뿌리
+const NAME_PARTS = [
+  { word: '지구를 지키는', text: '기후위기 대응을 통해 지구를 살리자는 우리의 다짐입니다.' },
+  { word: '시(詩)', text: '동요와 그림책에서 시작된 운문처럼, 감성적이고 다정한 방식으로 자연을 만납니다.' },
+  { word: '학교', text: '2021년 시작된 마을학교처럼, 엄마, 아빠, 아이들이 함께 배우고 성장하는 공동체입니다.' },
+];
+
+// 지금 하고 있는 일
+const WORKS = [
+  {
+    no: '01',
+    title: '보령소리지도',
+    text: '보령의 새·동물·곤충 소리를 시민과 학생이 직접 녹음해 지도에 남깁니다. 찾아가는 소리탐사대와 컬러링 엽서도 여기서 이어집니다.',
+    href: '/activities',
+  },
+  {
+    no: '02',
+    title: '찾아가는 생태 교육',
+    text: '학교와 기관으로 찾아가, 계절의 소리와 자연의 색으로 생물다양성을 배우는 수업을 엽니다.',
+    href: '/education',
+  },
+  {
+    no: '03',
+    title: '특별 교재',
+    text: '소리로 배우는 생물다양성. 수업에서 다듬은 내용을 학교와 가정에서 쓸 수 있는 교재로 묶었습니다.',
+    href: '/textbook',
+  },
+];
+
+// 유튜브 주소에서 영상 id 꺼내기 (https://youtu.be/<id>)
+const videoId = (url: string) => url.split('/').pop() ?? '';
+
+// 새 노래 듣기: 목록에서 고르면 그 자리에서 재생(누르기 전에는 유튜브를 불러오지 않음)
+function SongPlayer() {
+  const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const song = SONGS[current];
+  const id = videoId(song.picturebook);
+
+  const choose = (index: number) => {
+    setCurrent(index);
+    setPlaying(true);
+  };
 
   return (
-    <>
-      <Hero
-        title="지구를 지키는 시학교"
-        subtitle="세상의 소리를 듣는 학교, 지구의 마음을 읽는 우리"
-        description={
-          <span>
-            기후위기 시대, 아이와 부모가 함께<br />
-            자연의 소리에 귀 기울이며 생명의 소중함을 배웁니다.
-          </span>
-        }
-        ctaButtons={[
-          { text: '시학교 이야기 보기', href: '/about', primary: true },
-          { text: '교육 프로그램 보기', href: '/education' },
-        ]}
-      />
+    <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="lg:col-span-7">
+        <div className="relative aspect-video overflow-hidden rounded-lg bg-black/40 ring-1 ring-white/10">
+          {playing ? (
+            <iframe
+              key={id}
+              className="absolute inset-0 h-full w-full"
+              src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+              title={`${song.title} 그림책 영상`}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPlaying(true)}
+              className="group absolute inset-0 h-full w-full"
+              aria-label={`${song.title} 재생`}
+            >
+              <Image
+                src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 640px, 100vw"
+                className="object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <span className="absolute bottom-5 left-5 inline-flex items-center gap-3 rounded-full bg-paper px-5 py-2.5 font-body text-sm font-medium text-ink shadow-sm">
+                <span aria-hidden className="text-xs">▶</span>
+                {song.title} 듣기
+              </span>
+            </button>
+          )}
+        </div>
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 border-t border-white/15 pt-6">
+          <div>
+            <p className="font-body text-xs tracking-[0.2em] text-white/50">
+              {String(current + 1).padStart(2, '0')} / {SONGS.length}
+            </p>
+            <p className="mt-2 font-serif text-2xl md:text-3xl">{song.title}</p>
+          </div>
+          <a
+            href={song.picturebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-body text-sm text-white/70 underline decoration-white/30 underline-offset-8 transition-colors hover:text-white hover:decoration-white"
+          >
+            유튜브에서 보기 ↗
+          </a>
+        </div>
+      </div>
 
-      {/* Quick Links Section */}
-      <section className="py-20 bg-secondary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ol className="lg:col-span-5 border-t border-white/15">
+        {SONGS.map((s, index) => {
+          const active = index === current;
+          return (
+            <li key={s.title} className="border-b border-white/15">
+              <button
+                type="button"
+                onClick={() => choose(index)}
+                aria-current={active ? 'true' : undefined}
+                className={`flex w-full items-baseline gap-5 py-2.5 text-left transition-colors duration-200 ${
+                  active ? 'text-white' : 'text-white/60 hover:text-white'
+                }`}
+              >
+                <span className="w-6 shrink-0 font-body text-xs tabular-nums text-white/40">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="flex-1 font-serif text-lg">{s.title}</span>
+                {active && playing && (
+                  <span className="font-body text-xs text-sprout">재생 중</span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="break-keep bg-paper text-ink">
+      {/* 첫 화면: 학교의 정체성과 걸어온 길 */}
+      <section className="pt-32 pb-20 md:pt-44 md:pb-28">
+        <div className="mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+          <FadeIn className="lg:col-span-7">
+            <p className="font-body text-sm tracking-wide text-primary">
+              지구를 지키는 시학교 · 2021년부터, 마을에서
+            </p>
+            <h1 className="mt-6 font-serif text-[2.15rem] font-bold leading-[1.3] sm:text-[2.6rem] tracking-tight text-ink md:text-[4rem]">
+              세상의 소리를 듣는 학교,
+              <br />
+              지구의 마음을 읽는 우리
+            </h1>
+            <p className="mt-8 max-w-xl font-body text-lg leading-relaxed text-ink/75">
+              기후위기 시대, 아이와 부모가 함께 자연의 소리에 귀 기울이며
+              생명의 소중함을 배웁니다. 동요와 그림책으로 시작한 마을학교가
+              이제 소리로 생물다양성을 만납니다.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link
+                href="/about"
+                className="rounded-full bg-ink px-7 py-3.5 font-body font-medium text-paper transition-colors duration-300 hover:bg-primary"
+              >
+                시학교 이야기
+              </Link>
+              <Link
+                href="/education"
+                className="font-body font-medium text-ink underline decoration-ink/30 underline-offset-8 transition-colors hover:decoration-ink"
+              >
+                교육 프로그램 보기 →
+              </Link>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.15} className="lg:col-span-5 lg:pt-3">
+            <div className="rounded-lg bg-white/70 p-7 ring-1 ring-ink/10 md:p-9">
+              <p className="font-body text-xs font-medium tracking-[0.2em] text-ink/50">
+                걸어온 길
+              </p>
+              <ol className="mt-5">
+                {JOURNEY.map((item) => (
+                  <li
+                    key={item.text}
+                    className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-ink/10 py-4 first:border-t-0 first:pt-1"
+                  >
+                    <span className="font-serif text-base text-primary">{item.year}</span>
+                    <span className="font-body text-[0.95rem] leading-relaxed text-ink/80">
+                      {item.text}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* 이름에 담긴 뜻 */}
+      <section className="border-t border-ink/10 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SlideIn direction="up">
-            <div className="text-center mb-16">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">
-                시학교의 핵심 활동
-              </h2>
-              <p className="font-body text-lg text-text/80">
+            <h2 className="font-serif text-3xl font-bold md:text-[2.5rem]">
+              왜 &lsquo;시학교&rsquo;인가요?
+            </h2>
+          </SlideIn>
+          <Stagger staggerDelay={0.12} className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+            {NAME_PARTS.map((part) => (
+              <StaggerItem key={part.word}>
+                <div className="border-t-2 border-primary pt-6">
+                  <h3 className="font-serif text-2xl font-bold text-primary">{part.word}</h3>
+                  <p className="mt-4 font-body leading-relaxed text-ink/75">{part.text}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* 시학교의 한 문장 */}
+      <section className="bg-primary py-24 text-white md:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <FadeIn>
+            <p className="font-serif text-[1.7rem] leading-snug sm:text-[1.9rem] md:text-[3rem]">
+              사라져가는 자연의 소리를 듣고,
+              <br />
+              색을 찾아, 마음에 담다
+            </p>
+            <p className="mt-8 max-w-2xl font-body text-lg leading-relaxed text-white/80">
+              다섯 해 동안 부모와 아이가 함께 백 번이 넘는 수업을 열었습니다.
+              자연의 언어인 소리와 색으로 배우는 일은 처음부터 지금까지 같습니다.
+            </p>
+            <Link
+              href="/about"
+              className="mt-10 inline-block font-body font-medium text-white underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-white"
+            >
+              시학교 이야기 더 보기 →
+            </Link>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* 지금 하고 있는 일 */}
+      <section className="py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <SlideIn direction="up">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="font-serif text-3xl font-bold md:text-[2.5rem]">지금 하고 있는 일</h2>
+              <p className="font-body text-ink/60">
                 듣지 못했던 소리를 듣게 될 때, 세상은 다르게 보입니다
               </p>
             </div>
           </SlideIn>
-
-          {/* 비대칭 벤토: 대표 활동(소리지도)을 큰 셀로, 나머지 둘을 작은 셀로 */}
-          <Stagger staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {features.map((feature, index) => (
-              <StaggerItem
-                key={index}
-                className={index === 0 ? 'md:row-span-2' : ''}
-              >
+          <Stagger staggerDelay={0.1} className="mt-12 border-t border-ink/15">
+            {WORKS.map((work) => (
+              <StaggerItem key={work.no}>
                 <Link
-                  href={feature.link}
-                  className={`group flex flex-col bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 h-full ${
-                    index === 0 ? 'p-10 justify-center' : 'p-8'
-                  }`}
+                  href={work.href}
+                  className="group grid gap-3 border-b border-ink/15 py-8 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10"
                 >
-                  <div className={`mb-5 ${index === 0 ? 'text-6xl' : 'text-4xl'}`}>
-                    {feature.icon}
-                  </div>
-                  <h3 className={`font-heading font-bold text-primary mb-3 ${
-                    index === 0 ? 'text-3xl' : 'text-2xl'
-                  }`}>
-                    {feature.title}
+                  <span className="font-body text-sm tabular-nums text-ink/40 md:col-span-1">
+                    {work.no}
+                  </span>
+                  <h3 className="font-serif text-2xl font-bold transition-colors group-hover:text-primary md:col-span-4 md:text-[1.75rem]">
+                    {work.title}
                   </h3>
-                  <p className="font-body text-text/80 leading-relaxed">
-                    {feature.description}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1 font-heading font-semibold text-sm text-primary/70 group-hover:text-primary transition-colors">
-                    자세히 보기
-                    <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+                  <p className="font-body leading-relaxed text-ink/70 md:col-span-6">{work.text}</p>
+                  <span
+                    aria-hidden
+                    className="hidden text-right font-body text-xl text-ink/30 transition-all group-hover:translate-x-1 group-hover:text-primary md:col-span-1 md:block"
+                  >
+                    →
                   </span>
                 </Link>
               </StaggerItem>
@@ -95,120 +281,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 새 노래 띠: 가족 대상(아동용 아님) — 곡 목록은 lib/songs.ts */}
-      <section className="py-16 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      {/* 새 노래: 동요로 시작한 학교의 노래 — 곡 목록은 lib/songs.ts */}
+      <section className="bg-ink py-20 text-white md:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SlideIn direction="up">
-            <HiMusicNote className="text-5xl text-primary mx-auto mb-4" />
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">
-              시학교 새 노래
-            </h2>
-            <p className="font-body text-lg text-text/80 mb-8">
-              보령에서 만나는 새들을 소재로 만든 노래입니다.<br />
-              가족이 함께 듣고 따라 불러 보세요.
-            </p>
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="font-body text-sm tracking-wide text-sprout">노래로 만나는 동네 친구들</p>
+                <h2 className="mt-3 font-serif text-3xl font-bold md:text-[2.5rem]">시학교 새 노래</h2>
+                <p className="mt-4 max-w-xl font-body leading-relaxed text-white/70">
+                  동요로 시작한 학교답게, 보령에서 만나는 새들을 노래로 만들었습니다.
+                  가족이 함께 듣고 따라 불러 보세요.
+                </p>
+              </div>
+              <a
+                href={SONGS_PAGE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-body font-medium text-white underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-white"
+              >
+                따라 부르러 가기 ↗
+              </a>
+            </div>
           </SlideIn>
-
-          <ul className="flex flex-wrap justify-center gap-3 mb-8">
-            {SONGS.map((song) => (
-              <li key={song.title}>
-                <a
-                  href={song.picturebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 rounded-full bg-secondary text-primary font-body hover:bg-primary hover:text-white transition-colors duration-300"
-                >
-                  {song.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href={SONGS_PAGE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-8 py-4 bg-white text-primary border-2 border-primary rounded-full font-heading font-semibold hover:bg-primary hover:text-white transition-colors duration-300"
-          >
-            따라 부르러 가기
-          </a>
+          <SongPlayer />
         </div>
       </section>
 
-      {/* Mission Statement */}
-      <section className="py-20 bg-primary text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <FadeIn>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6">
-              왜 '시학교'인가요?
-            </h2>
-          </FadeIn>
-          
-          <Stagger staggerDelay={0.2} className="space-y-6 font-body text-lg leading-relaxed">
-            <StaggerItem>
-              <p>
-                <strong className="text-sprout">지구를 지키는:</strong> 기후위기 대응을 통해 지구를 살리자는 우리의 다짐입니다.
-              </p>
-            </StaggerItem>
-            <StaggerItem>
-              <p>
-                <strong className="text-sprout">시(詩):</strong> 동요와 그림책에서 시작된 '운문'처럼, 감성적이고 다정한 방식으로 자연을 만납니다.
-              </p>
-            </StaggerItem>
-            <StaggerItem>
-              <p>
-                <strong className="text-sprout">학교:</strong> 2021년 시작된 마을학교처럼, 엄마, 아빠, 아이들이 함께 배우고 성장하는 공동체입니다.
-              </p>
-            </StaggerItem>
-          </Stagger>
-          
-          <FadeIn delay={0.2}>
-            {/* 2차 행동: 브랜드 톤에 맞춰 흰색 아웃라인(주황은 1차 행동 전용) */}
-            <Link
-              href="/about"
-              className="inline-block mt-8 px-8 py-4 border-2 border-white/70 text-white rounded-full font-heading font-semibold hover:bg-white hover:text-primary transition-colors duration-300"
-            >
-              더 알아보기
-            </Link>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-b from-secondary to-accent/20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <SlideIn direction="up">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-6">
-              함께 지구를 지켜요
-            </h2>
-          </SlideIn>
-          
-          <FadeIn delay={0.1}>
-            <p className="font-body text-lg text-text mb-8">
+      {/* 마무리: 문의 — 주황은 이 버튼에만 */}
+      <section className="py-24 md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-12 md:items-end">
+          <SlideIn direction="up" className="md:col-span-7">
+            <h2 className="font-serif text-3xl font-bold md:text-[2.75rem]">함께 지구를 지켜요</h2>
+            <p className="mt-5 max-w-xl font-body text-lg leading-relaxed text-ink/70">
               시학교의 교육 프로그램과 교재로 아이들에게 생태 감수성을 선물하세요.
             </p>
-          </FadeIn>
-
-          <FadeIn delay={0.15}>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              {/* 1차 행동(주황): 페이지 전체의 최종 전환 = 문의. 폼으로 직행 */}
+          </SlideIn>
+          <FadeIn delay={0.1} className="md:col-span-5">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:justify-end">
               <Link
                 href="/education#contact"
-                className="px-8 py-4 bg-accent text-text rounded-full font-heading font-semibold hover:bg-accent/90 transition-colors duration-300 shadow-sm"
+                className="rounded-full bg-accent px-8 py-4 font-body font-semibold text-ink shadow-sm transition-colors duration-300 hover:bg-[#F5A04E]"
               >
                 문의하기
               </Link>
-              {/* 2차 행동(초록 아웃라인): 교재 소개 열람 */}
               <Link
                 href="/textbook"
-                className="px-8 py-4 bg-white text-primary border-2 border-primary rounded-full font-heading font-semibold hover:bg-primary hover:text-white transition-colors duration-300"
+                className="font-body font-medium text-ink underline decoration-ink/30 underline-offset-8 transition-colors hover:decoration-ink"
               >
-                교재 소개 보기
+                교재 소개 보기 →
               </Link>
             </div>
           </FadeIn>
         </div>
       </section>
-    </>
+    </div>
   );
 }

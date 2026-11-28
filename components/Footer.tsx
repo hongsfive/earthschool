@@ -71,7 +71,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-8 pt-8 border-t border-white/10 text-center text-sm text-white/60">
-          <p>&copy; 2025 지구를 지키는 시학교. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} 지구를 지키는 시학교. All rights reserved.</p>
         </div>
       </div>
     </footer>

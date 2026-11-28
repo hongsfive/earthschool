@@ -40,3 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .shared-mind/
+
+# 내부 작업 메모(계약 금액 등) — 공개 저장소에 올리지 않음
+/docs/
+.omc/
+.claude/
+.env
+*.env.local
+__pycache__/
